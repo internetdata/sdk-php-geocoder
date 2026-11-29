@@ -2,6 +2,16 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 2.0.0 - 2026-11-29
+
+### Breaking changes
+
+- A capped answer throws QuotaExceeded ([`2b52ac8`](https://github.com/internetdata/sdk-php-geocoder/commit/2b52ac83ded7c32a3a62d994456ebef39c0bf779))
+
+### Fixes
+
+- README: a free key's first lookups each day, and a capped lookup's exception ([`f81ba36`](https://github.com/internetdata/sdk-php-geocoder/commit/f81ba361ce05e5da4872767d5e1a3387f9860e46))
+
 ## 1.0.1 - 2026-11-24
 
 ### Fixes
