@@ -6,6 +6,7 @@ namespace InternetData\Geocoder;
 
 use Geocoder\Collection;
 use Geocoder\Exception\InvalidServerResponse;
+use Geocoder\Exception\QuotaExceeded;
 use Geocoder\Exception\UnsupportedOperation;
 use Geocoder\Http\Provider\AbstractHttpProvider;
 use Geocoder\Model\Address;
@@ -19,8 +20,8 @@ use Psr\Http\Client\ClientInterface;
  * Geolocates an IPv4 or IPv6 address with the InternetData API.
  *
  * Without a key every address gets its country and timezone, on the free
- * Unlimited plan. A key whose plan includes them adds the city, region, postal
- * code and coordinates: https://internetdata.io/pricing
+ * plan. A key whose plan includes them adds the city, region, postal code and
+ * coordinates: https://internetdata.io/pricing
  */
 final class InternetData extends AbstractHttpProvider implements Provider
 {
@@ -57,6 +58,12 @@ final class InternetData extends AbstractHttpProvider implements Provider
         $data = json_decode($body, true);
         if (!is_array($data)) {
             throw InvalidServerResponse::create((string) $request->getUri());
+        }
+        // Past its organization's lookups with every field, a key's answer has
+        // the basics and `cap_reached`: a failed lookup, as the API's own SDKs
+        // raise it, so a chain moves on rather than answer the country alone.
+        if (true === ($data['cap_reached'] ?? null)) {
+            throw new QuotaExceeded("This organization's lookups with every field are used up, so this answer has the basics.");
         }
 
         $location = $data['location'] ?? [];

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace InternetData\Geocoder\Tests;
 
 use Geocoder\Exception\InvalidCredentials;
+use Geocoder\Exception\QuotaExceeded;
 use Geocoder\Exception\UnsupportedOperation;
 use Geocoder\IntegrationTest\BaseTestCase;
 use Geocoder\Model\Address;
@@ -86,6 +87,20 @@ class InternetDataTest extends BaseTestCase
     {
         $this->expectException(InvalidCredentials::class);
         (new InternetData($this->getMockedHttpClient('{"error":"invalid API key"}', 401), 'wrong'))->geocodeQuery(GeocodeQuery::create('8.8.8.8'));
+    }
+
+    public function testCappedAnswerIsQuotaExceeded(): void
+    {
+        $this->expectException(QuotaExceeded::class);
+        $body = '{"ip":"8.8.4.4","location":{"country":"US","country_name":"United States","timezone":"America/Chicago"},"cap_reached":true}';
+        (new InternetData($this->getMockedHttpClient($body), 'key'))->geocodeQuery(GeocodeQuery::create('8.8.4.4'));
+    }
+
+    public function testUncappedAnswerIsAnswered(): void
+    {
+        $body = '{"ip":"8.8.4.4","location":{"country":"US","country_name":"United States","timezone":"America/Chicago"},"cap_reached":false}';
+        $results = (new InternetData($this->getMockedHttpClient($body), 'key'))->geocodeQuery(GeocodeQuery::create('8.8.4.4'));
+        $this->assertSame('US', $results->first()->getCountry()?->getCode());
     }
 
     public function testBogonAnswersNothing(): void
