@@ -5,7 +5,7 @@
 
 The official [Geocoder PHP](https://github.com/geocoder-php/Geocoder) provider for the [InternetData](https://internetdata.io) API.
 
-It geolocates IPv4 and IPv6 addresses. Without a key you get the country and timezone of every address. With a key on a paid plan, or within a free key's trial, you also get the city, region, postal code and coordinates.
+It geolocates IPv4 and IPv6 addresses. Without a key you get the country and timezone of every address. With a key on a paid plan, or on a free key's first lookups each day, you also get the city, region, postal code and coordinates.
 
 ## Getting Started
 
@@ -70,7 +70,7 @@ echo $address->getCountry()->getCode();  // US
 
 ## What it answers
 
-| Geocoder field | Without a key | Paid plan or trial |
+| Geocoder field | Without a key | Paid plan or a free key's full answers |
 |---|---|---|
 | `getCountry()` code and name | yes | yes |
 | `getTimezone()` | yes | yes |
@@ -79,7 +79,7 @@ echo $address->getCountry()->getCode();  // US
 | `getPostalCode()` | | yes |
 | `getCoordinates()` | | yes |
 
-A private or reserved address, like `10.0.0.1`, comes back as an empty collection, and `127.0.0.1` and `::1` as `localhost` without a request. A street address or a reverse query throws `UnsupportedOperation`, a wrong key `InvalidCredentials` and a spent quota `QuotaExceeded`. Plans and their limits are on the [pricing page](https://internetdata.io/pricing).
+A private or reserved address, like `10.0.0.1`, comes back as an empty collection, and `127.0.0.1` and `::1` as `localhost` without a request. A street address or a reverse query throws `UnsupportedOperation`, a wrong key `InvalidCredentials`, and a spent quota or your organization's lookups with every field used up `QuotaExceeded`. Plans and their limits are on the [pricing page](https://internetdata.io/pricing).
 
 ## Other Libraries
 
