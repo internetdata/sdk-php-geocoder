@@ -27,7 +27,7 @@ echo $address->getCountry()->getCode();  // US
 echo $address->getTimezone();            // America/Los_Angeles
 ```
 
-To get the city and coordinates, pass your API key from your [dashboard](https://app.internetdata.io):
+A key on a paid plan adds the city and coordinates. Pass it from your [dashboard](https://app.internetdata.io):
 
 ```php
 $provider = new InternetData(new Client(), getenv('INTERNETDATA_API_KEY'));
@@ -70,7 +70,7 @@ echo $address->getCountry()->getCode();  // US
 
 ## What it answers
 
-| Geocoder field | Without a key | Paid plan or a free key's full answers |
+| Geocoder field | Free key | Paid plan |
 |---|---|---|
 | `getCountry()` code and name | yes | yes |
 | `getTimezone()` | yes | yes |
@@ -79,7 +79,7 @@ echo $address->getCountry()->getCode();  // US
 | `getPostalCode()` | | yes |
 | `getCoordinates()` | | yes |
 
-A private or reserved address, like `10.0.0.1`, comes back as an empty collection, and `127.0.0.1` and `::1` as `localhost` without a request. A street address or a reverse query throws `UnsupportedOperation`, a wrong key `InvalidCredentials`, and a spent quota `QuotaExceeded`. Plans and their limits are on the [pricing page](https://internetdata.io/pricing).
+A private or reserved address, like `10.0.0.1`, comes back as an empty collection, and `127.0.0.1` and `::1` as `localhost` without a request. A street address or a reverse query throws `UnsupportedOperation`, a wrong key `InvalidCredentials`, and a spent quota `QuotaExceeded`. The [pricing page](https://internetdata.io/pricing) has each plan's quota.
 
 ## Other Libraries
 
