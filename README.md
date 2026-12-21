@@ -1,9 +1,9 @@
-# [<img src="https://s3.internetdata.io/internetdata-public/brand/mark.svg" alt="InternetData" height="28"/>](https://internetdata.io/) InternetData Provider for Geocoder PHP
+# [<img src="https://s3.internetdata.io/internetdata-public/brand/mark.svg" alt="InternetData" height="28"/>](https://internetdata.io/?utm_source=readme&utm_medium=referral&utm_campaign=sdk-php-geocoder) InternetData Provider for Geocoder PHP
 
 [![Packagist](https://img.shields.io/packagist/v/internetdata/geocoder-php-provider.svg)](https://packagist.org/packages/internetdata/geocoder-php-provider)
 [![license](https://img.shields.io/packagist/l/internetdata/geocoder-php-provider.svg)](LICENSE)
 
-The official [Geocoder PHP](https://github.com/geocoder-php/Geocoder) provider for the [InternetData](https://internetdata.io) API.
+The official [Geocoder PHP](https://github.com/geocoder-php/Geocoder) provider for the [InternetData](https://internetdata.io/?utm_source=readme&utm_medium=referral&utm_campaign=sdk-php-geocoder) API.
 
 It geolocates IPv4 and IPv6 addresses. A free key gets you the country and timezone of every address, and a key on a paid plan the city, region, postal code and coordinates too.
 
@@ -27,7 +27,7 @@ echo $address->getCountry()->getCode();  // US
 echo $address->getTimezone();            // America/Los_Angeles
 ```
 
-A key on a paid plan adds the city and coordinates. Pass it from your [dashboard](https://app.internetdata.io):
+A key on a paid plan adds the city and coordinates. Pass it from your [dashboard](https://app.internetdata.io/?utm_source=readme&utm_medium=referral&utm_campaign=sdk-php-geocoder):
 
 ```php
 $provider = new InternetData(new Client(), getenv('INTERNETDATA_API_KEY'));
@@ -79,7 +79,7 @@ echo $address->getCountry()->getCode();  // US
 | `getPostalCode()` | | yes |
 | `getCoordinates()` | | yes |
 
-A private or reserved address, like `10.0.0.1`, comes back as an empty collection, and `127.0.0.1` and `::1` as `localhost` without a request. A street address or a reverse query throws `UnsupportedOperation`, a wrong key `InvalidCredentials`, and a spent quota `QuotaExceeded`. The [pricing page](https://internetdata.io/pricing) has each plan's quota.
+A private or reserved address, like `10.0.0.1`, comes back as an empty collection, and `127.0.0.1` and `::1` as `localhost` without a request. A street address or a reverse query throws `UnsupportedOperation`, a wrong key `InvalidCredentials`, and a spent quota `QuotaExceeded`. The [pricing page](https://internetdata.io/pricing?utm_source=readme&utm_medium=referral&utm_campaign=sdk-php-geocoder) has each plan's quota.
 
 ## Other Libraries
 
@@ -89,7 +89,7 @@ There are official InternetData client libraries available for many languages in
 
 Geolocation, anonymity, ownership, network, service and domain data for any IP address, AS or domain, by API or as databases you download.
 
-[<picture><source media="(prefers-color-scheme: dark)" srcset="https://s3.internetdata.io/internetdata-public/brand/logo-dark.svg"><img src="https://s3.internetdata.io/internetdata-public/brand/logo.svg" alt="InternetData" height="40"/></picture>](https://internetdata.io/)
+[<picture><source media="(prefers-color-scheme: dark)" srcset="https://s3.internetdata.io/internetdata-public/brand/logo-dark.svg"><img src="https://s3.internetdata.io/internetdata-public/brand/logo.svg" alt="InternetData" height="40"/></picture>](https://internetdata.io/?utm_source=readme&utm_medium=referral&utm_campaign=sdk-php-geocoder)
 
 ## License
 
