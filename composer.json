@@ -6,7 +6,7 @@
     "homepage": "https://internetdata.io",
     "license": "MIT",
     "require": {
-        "php": "^8.1",
+        "php": "^8.2",
         "geocoder-php/common-http": "^4.0",
         "willdurand/geocoder": "^4.0 || ^5.0"
     },
