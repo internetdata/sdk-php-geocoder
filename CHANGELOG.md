@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 2.1.0 - 2026-12-25
+
+### Features
+
+- Support PHP 8.6, and need PHP 8.2 or later, since 8.1 gets no more security fixes ([`b0d42f3`](https://github.com/internetdata/sdk-php-geocoder/commit/b0d42f3acac3ae5eda1ded2d8e8d288cf746d78d))
+
 ## 2.0.0 - 2026-11-29
 
 ### Breaking changes
